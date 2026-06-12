@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>My Khandesh</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Poppins',sans-serif;}
+:root{
+  --orange:#F5A623;--orange-dark:#E8960F;--orange-hdr:#F5A623;
+  --white:#fff;--bg:#F2F2F7;--text:#1C1C1E;--muted:#8E8E93;
+  --border:#E5E5EA;--card:#fff;--blue:#007AFF;--green:#34C759;--red:#FF3B30;--teal:#5AC8FA;
+}
+body{background:var(--bg);max-width:430px;margin:0 auto;min-height:100vh;overflow-x:hidden;position:relative;}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-bottom:72px;}
+.page.active{display:block;}
+
+/* ORANGE HEADER */
+.ohdr{
+  background:var(--orange-hdr);
+  border-radius:0 0 28px 28px;
+  padding:16px 16px 20px;
+  position:sticky;top:0;z-index:100;
+}
+.ohdr-flat{
+  background:var(--orange-hdr);
+  padding:14px 16px 16px;
+  position:sticky;top:0;z-index:100;
+  border-radius:0 0 24px 24px;
+}
+.ohdr-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.ohdr-logo{display:flex;align-items:center;gap:10px;}
+.logo-circle{
+  width:54px;height:54px;border-radius:50%;background:white;
+  border:3px solid rgba(255,255,255,0.6);
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);overflow:hidden;
+}
+.ohdr-icons{display:flex;gap:8px;align-items:center;}
+.hicon{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.2);border:none;
+  color:white;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  position:relative;
+}
+.hicon .dot{
+  position:absolute;top:2px;right:2px;width:10px;height:10px;
+  background:#4CD964;border-radius:50%;border:2px solid var(--orange);
+}
+.loc-row{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;}
+.loc-row span{color:white;font-size:18px;font-weight:700;}
+.loc-row .pin{font-size:16px;}
+.search-box{
+  background:white;border-radius:12px;padding:10px 14px;
+  display:flex;align-items:center;gap:8px;
+}
+.search-box input{border:none;outline:none;flex:1;font-size:14px;color:var(--muted);background:transparent;}
+.mantra{color:white;text-align:center;font-size:15px;font-weight:600;margin-top:10px;letter-spacing:1px;}
+
+/* BACK HEADER */
+.back-hdr{
+  background:var(--orange);border-radius:0 0 24px 24px;
+  padding:14px 16px 18px;display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:100;
+}
+.back-btn{color:white;font-size:20px;background:none;border:none;cursor:pointer;padding:0;}
+.back-hdr h2{color:white;font-size:19px;font-weight:700;flex:1;text-align:center;}
+.back-hdr .spacer{width:24px;}
+
+/* BOTTOM NAV */
+.bnav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;background:white;
+  border-top:1px solid var(--border);display:flex;z-index:200;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bnav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:8px 4px;cursor:pointer;
+  border:none;background:none;color:var(--muted);transition:color 0.2s;
+  position:relative;
+}
+.bnav-item.active{color:var(--blue);}
+.bnav-item .ni{font-size:22px;margin-bottom:1px;}
+.bnav-item .nl{font-size:10px;font-weight:500;}
+.bnav-dot{
+  position:absolute;top:6px;right:calc(50% - 14px);
+  width:8px;height:8px;background:#4CD964;border-radius:50%;
+}
+
+/* FAB */
+.fab{
+  position:fixed;bottom:84px;right:calc(50% - 200px);
+  width:52px;height:52px;background:var(--orange);
+  border-radius:50%;border:none;color:white;font-size:26px;
+  box-shadow:0 4px 16px rgba(245,166,35,0.5);cursor:pointer;z-index:150;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* SECTION */
+.sec{padding:14px 16px 6px;}
+.sec h3{font-size:16px;font-weight:700;color:var(--text);}
+.sec-row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px;}
+.sec-row h3{font-size:16px;font-weight:700;}
+.sec-row a{font-size:13px;color:var(--blue);cursor:pointer;}
+
+/* SERVICE GRID */
+.svc-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:6px;padding:6px 12px;
+}
+.svc-item{
+  background:white;border-radius:14px;padding:14px 8px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.06);
+  transition:transform 0.15s;
+}
+.svc-item:active{transform:scale(0.95);}
+.svc-icon-wrap{
+  width:62px;height:62px;border-radius:50%;background:#F5F5F5;
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+}
+.svc-label{font-size:11px;font-weight:600;color:var(--text);text-align:center;line-height:1.3;}
+
+/* HOME STATS */
+.stats-row{display:flex;gap:8px;padding:8px 12px;}
+.stat-box{
+  flex:1;background:white;border-radius:12px;padding:10px 6px;
+  text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.stat-box .sn{font-size:17px;font-weight:800;color:var(--orange);}
+.stat-box .sl{font-size:9px;color:var(--muted);font-weight:500;margin-top:1px;}
+
+/* WALL POST */
+.wall-post{
+  background:white;margin:8px 12px;border-radius:14px;
+  padding:14px;box-shadow:0 1px 6px rgba(0,0,0,0.07);
+}
+.wp-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.wp-avatar{
+  width:42px;height:42px;border-radius:50%;background:#FFF3E0;
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+}
+.wp-name{font-size:13px;font-weight:700;}
+.wp-meta{font-size:11px;color:var(--muted);}
+.wp-text{font-size:13px;line-height:1.55;color:var(--text);margin-bottom:10px;}
+.wp-img{background:#FFF8E1;border-radius:10px;padding:20px;text-align:center;font-size:42px;margin-bottom:10px;}
+.wp-actions{display:flex;gap:16px;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;}
+.wp-btn{
+  display:flex;align-items:center;gap:5px;
+  font-size:12px;color:var(--muted);background:none;border:none;
+  cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;
+}
+.wp-btn.liked{color:#FF3B30;}
+
+/* OFFERS PAGE */
+.offer-hdr{background:var(--orange);border-radius:0 0 24px 24px;padding:14px 16px 20px;text-align:center;position:sticky;top:0;z-index:100;}
+.offer-hdr h2{color:white;font-size:20px;font-weight:700;}
+.offer-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 20px;gap:12px;
+}
+.offer-empty .big-search{font-size:52px;color:#C7C7CC;}
+.offer-empty p{font-size:16px;color:var(--muted);font-weight:500;}
+.offer-contact{font-size:13px;color:var(--muted);text-align:center;padding:0 16px 8px;}
+.offer-contact a{color:var(--orange);font-weight:600;}
+
+/* MESSAGES PAGE */
+.msg-hdr{background:var(--orange);border-radius:0 0 24px 24px;padding:14px 16px 16px;position:sticky;top:0;z-index:100;}
+.msg-hdr h2{color:white;font-size:20px;font-weight:700;text-align:center;margin-bottom:10px;}
+.managing-bar{
+  background:rgba(255,255,255,0.2);border-radius:12px;padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.managing-bar .ml{display:flex;align-items:center;gap:10px;}
+.managing-bar .av{width:38px;height:38px;border-radius:50%;background:white;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.managing-bar .mt{color:white;}
+.managing-bar .mt .mf{font-size:10px;opacity:0.8;font-weight:500;letter-spacing:0.3px;}
+.managing-bar .mt .mn{font-size:14px;font-weight:700;}
+.managing-bar .chev{color:white;font-size:16px;}
+.msg-tabs{display:flex;gap:10px;padding:12px 12px 4px;}
+.msg-tab{
+  flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;
+  font-size:13px;font-weight:600;font-family:'Poppins',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:all 0.2s;
+}
+.msg-tab.active{background:#FFF3E0;color:var(--orange);}
+.msg-tab.inactive{background:white;color:var(--muted);}
+.inbox-tabs{display:flex;gap:10px;padding:4px 12px 8px;}
+.itab{
+  padding:8px 18px;border-radius:20px;border:none;cursor:pointer;
+  font-size:13px;font-weight:600;font-family:'Poppins',sans-serif;transition:all 0.2s;
+}
+.itab.active{background:var(--orange);color:white;}
+.itab.inactive{background:white;color:var(--muted);border:1px solid var(--border);}
+.msg-search{margin:4px 12px 10px;background:white;border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:8px;border:1px solid var(--border);}
+.msg-search input{border:none;outline:none;flex:1;font-size:13px;color:var(--muted);background:transparent;}
+.msg-section-lbl{font-size:11px;font-weight:700;color:var(--muted);padding:0 16px 8px;letter-spacing:0.8px;}
+.msg-empty{text-align:center;padding:40px 20px;font-size:15px;color:var(--muted);font-weight:500;}
+
+/* PROFILE PAGE */
+.profile-hdr{
+  background:var(--orange);
+  border-radius:0 0 0 0;
+  padding:20px 16px 20px;
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;
+}
+.profile-hdr-icons{position:absolute;top:16px;right:16px;display:flex;gap:10px;}
+.p-icon{color:white;font-size:22px;background:none;border:none;cursor:pointer;}
+.p-avatar{
+  width:90px;height:90px;border-radius:50%;background:white;
+  display:flex;align-items:center;justify-content:center;
+  border:3px solid rgba(255,255,255,0.5);overflow:hidden;font-size:44px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.15);margin-bottom:10px;
+}
+.p-name{color:white;font-size:22px;font-weight:800;}
+.p-info-cards{padding:10px 12px;}
+.pcard{
+  background:white;border-radius:14px;padding:14px 16px;margin-bottom:10px;
+  box-shadow:0 1px 6px rgba(0,0,0,0.07);display:flex;align-items:center;gap:12px;
+}
+.pcard .pci{font-size:20px;color:var(--orange);width:28px;text-align:center;}
+.pcard .pcb .lbl{font-size:12px;color:var(--muted);font-weight:500;}
+.pcard .pcb .val{font-size:15px;font-weight:600;color:var(--text);}
+.profile-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 12px 10px;}
+.pbtn{
+  border-radius:12px;padding:16px 10px;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:14px;font-weight:700;font-family:'Poppins',sans-serif;
+}
+.pbtn-teal{background:#5AC8FA;color:white;}
+.pbtn-orange{background:var(--orange);color:white;}
+.pbtn-red{background:#FF3B30;color:white;}
+
+/* MANAGE PROFILE */
+.mp-steps{display:flex;align-items:center;justify-content:center;gap:0;padding:16px 20px 12px;}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.step-circle{
+  width:36px;height:36px;border-radius:50%;border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;
+  background:white;color:var(--muted);
+}
+.step-circle.done{background:var(--orange);color:white;border-color:var(--orange);}
+.step-circle.active{background:white;color:var(--orange);border-color:var(--orange);}
+.step-label{font-size:11px;font-weight:500;color:var(--muted);}
+.step-label.active{color:var(--orange);}
+.step-line{width:60px;height:2px;background:var(--orange);margin-bottom:14px;}
+.approved-banner{
+  background:#E3F2FD;border-radius:12px;padding:14px 16px;margin:0 12px 12px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.approved-banner p{font-size:13px;font-weight:700;color:#1565C0;line-height:1.4;flex:1;}
+.toggle{width:44px;height:24px;background:#C7C7CC;border-radius:12px;position:relative;cursor:pointer;flex-shrink:0;}
+.toggle.on{background:#34C759;}
+.toggle::after{
+  content:'';position:absolute;top:2px;left:2px;
+  width:20px;height:20px;background:white;border-radius:50%;
+  transition:left 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.2);
+}
+.toggle.on::after{left:22px;}
+.form-group{padding:6px 12px;}
+.form-label{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;display:block;}
+.form-label span{color:#FF3B30;}
+.form-input{
+  width:100%;border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;font-size:14px;font-family:'Poppins',sans-serif;
+  color:var(--text);background:white;outline:none;
+}
+
+/* MANAGE SERVICES */
+.ms-tabs{display:flex;border-bottom:2px solid var(--border);margin:0 12px 10px;overflow-x:auto;}
+.ms-tab{
+  padding:10px 14px;font-size:13px;font-weight:600;color:var(--muted);
+  border:none;background:none;cursor:pointer;white-space:nowrap;
+  font-family:'Poppins',sans-serif;border-bottom:3px solid transparent;margin-bottom:-2px;
+}
+.ms-tab.active{color:var(--orange);border-bottom-color:var(--orange);}
+.svc-listing{
+  background:white;border-radius:14px;margin:0 12px 10px;padding:14px;
+  box-shadow:0 1px 6px rgba(0,0,0,0.07);
+}
+.sl-row{display:flex;gap:12px;}
+.sl-img{width:64px;height:64px;border-radius:10px;background:#F5F5F5;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;}
+.sl-body{flex:1;}
+.sl-name-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.sl-name{font-size:14px;font-weight:700;}
+.sl-actions{display:flex;gap:8px;}
+.sl-edit{color:var(--blue);font-size:16px;background:none;border:none;cursor:pointer;}
+.sl-del{color:var(--red);font-size:16px;background:none;border:none;cursor:pointer;}
+.sl-desc{font-size:12px;color:var(--muted);margin-bottom:3px;}
+.sl-by{font-size:12px;color:var(--text);font-weight:500;margin-bottom:3px;}
+.sl-loc{font-size:12px;color:var(--text);margin-bottom:6px;}
+.sl-price{font-size:13px;font-weight:600;color:var(--green);margin-bottom:8px;}
+.sl-badges{display:flex;gap:6px;}
+.badge-paid{background:#34C759;color:white;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;}
+.badge-review{background:var(--orange);color:white;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:88px;left:50%;transform:translateX(-50%);
+  background:#1C1C1E;color:white;padding:10px 22px;border-radius:22px;
+  font-size:13px;font-weight:500;opacity:0;transition:opacity 0.3s;z-index:999;
+  white-space:nowrap;pointer-events:none;
+}
+.toast.show{opacity:1;}
+
+/* UTILITY */
+.divider{height:8px;background:var(--bg);}
+.pb16{padding-bottom:16px;}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="page active" id="pg-home">
+  <div class="ohdr">
+    <div class="ohdr-row">
+      <div class="ohdr-logo">
+        <div class="logo-circle">🌾</div>
+      </div>
+      <div class="ohdr-icons">
+        <button class="hicon" onclick="showToast('Notifications')">🔔<div class="dot"></div></button>
+        <button class="hicon" onclick="showToast('Settings')">⚙️</button>
+        <button class="hicon" onclick="showToast('Help')">❓</button>
+      </div>
+    </div>
+    <div class="loc-row">
+      <span class="pin">📍</span>
+      <span>Nashik Division</span>
+    </div>
+    <div class="search-box">
+      <span style="color:#999;font-size:16px;">🔍</span>
+      <input type="text" placeholder="Search Services or Categories...">
+    </div>
+    <div class="mantra">|| खान्देश माझा, गर्व आमचा ||</div>
+  </div>
+
+  <div class="sec"><h3 style="font-size:15px;font-weight:800;">Services / Sector</h3></div>
+  <div class="svc-grid">
+    <div class="svc-item" onclick="showToast('Advertising & Branding')">
+      <div class="svc-icon-wrap">📢</div>
+      <div class="svc-label">Advertising &<br>Branding</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Agriculture & Rural')">
+      <div class="svc-icon-wrap">🚜</div>
+      <div class="svc-label">Agriculture &<br>Rural</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Architect & Civil')">
+      <div class="svc-icon-wrap">🏗️</div>
+      <div class="svc-label">Architect &<br>Civil Contractors</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Artists')">
+      <div class="svc-icon-wrap">🎨</div>
+      <div class="svc-label">Artists</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Astrologers')">
+      <div class="svc-icon-wrap">🔮</div>
+      <div class="svc-label">Astrologers</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Automobile Services')">
+      <div class="svc-icon-wrap">🚗</div>
+      <div class="svc-label">Automobile<br>Services</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Aviation')">
+      <div class="svc-icon-wrap">✈️</div>
+      <div class="svc-label">Aviation</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Beauty & Personal Care')">
+      <div class="svc-icon-wrap">💄</div>
+      <div class="svc-label">Beauty &<br>Personal Care</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Blood & Donation')">
+      <div class="svc-icon-wrap">🩸</div>
+      <div class="svc-label">Blood &<br>Donation</div>
+    </div>
+    <div class="svc-item" onclick="showToast('CA & Finance')">
+      <div class="svc-icon-wrap">💰</div>
+      <div class="svc-label">CA &<br>Finance</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Catering')">
+      <div class="svc-icon-wrap">🍽️</div>
+      <div class="svc-label">Catering</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Coaching & Tutoring')">
+      <div class="svc-icon-wrap">📚</div>
+      <div class="svc-label">Coaching &<br>Tutoring</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Construction')">
+      <div class="svc-icon-wrap">🏠</div>
+      <div class="svc-label">Construction</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Doctors')">
+      <div class="svc-icon-wrap">👨‍⚕️</div>
+      <div class="svc-label">Doctors</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Education')">
+      <div class="svc-icon-wrap">🎓</div>
+      <div class="svc-label">Education</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Event Management')">
+      <div class="svc-icon-wrap">🎊</div>
+      <div class="svc-label">Event<br>Management</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Grocery & Kirana')">
+      <div class="svc-icon-wrap">🛒</div>
+      <div class="svc-label">Grocery &<br>Kirana</div>
+    </div>
+    <div class="svc-item" onclick="showToast('IT & Tech')">
+      <div class="svc-icon-wrap">💻</div>
+      <div class="svc-label">IT & Tech<br>Services</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Jewellery')">
+      <div class="svc-icon-wrap">💍</div>
+      <div class="svc-label">Jewellery</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Legal')">
+      <div class="svc-icon-wrap">⚖️</div>
+      <div class="svc-label">Legal<br>Services</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Media')">
+      <div class="svc-icon-wrap">📰</div>
+      <div class="svc-label">Media &<br>Journalism</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Photography')">
+      <div class="svc-icon-wrap">📸</div>
+      <div class="svc-label">Photography &<br>Videography</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Real Estate')">
+      <div class="svc-icon-wrap">🏢</div>
+      <div class="svc-label">Real Estate</div>
+    </div>
+    <div class="svc-item" onclick="showToast('Spiritual')">
+      <div class="svc-icon-wrap">🙏</div>
+      <div class="svc-label">Spiritual &<br>Religious</div>
+    </div>
+  </div>
+  <div class="pb16"></div>
+</div>
+
+<!-- ══════════════ WALL ══════════════ -->
+<div class="page" id="pg-wall">
+  <div class="ohdr-flat">
+    <div style="display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+      <h2 style="color:white;font-size:19px;font-weight:700;">Community Wall</h2>
+    </div>
+    <div class="search-box">
+      <span style="color:#999;font-size:16px;">🔍</span>
+      <input type="text" placeholder="Search posts...">
+    </div>
+  </div>
+
+  <div style="height:10px;"></div>
+  <div class="wall-post">
+    <div class="wp-hdr">
+      <div class="wp-avatar">👨‍💼</div>
+      <div>
+        <div class="wp-name">Vijay Sonawane</div>
+        <div class="wp-meta">📍 Dhule • 1h ago</div>
+      </div>
+    </div>
+    <div class="wp-text">Proud moment! My daughter Sakshi placed at Infosys Pune — 6 LPA! Khandesh ke bacchon ka dum hai 💪🎉</div>
+    <div class="wp-actions">
+      <button class="wp-btn" onclick="likePost(this)">❤️ 124 Likes</button>
+      <button class="wp-btn" onclick="showToast('38 comments')">💬 38</button>
+      <button class="wp-btn" onclick="showToast('Shared!')">↗️ Share</button>
+    </div>
+  </div>
+  <div class="wall-post">
+    <div class="wp-hdr">
+      <div class="wp-avatar">👩‍🌾</div>
+      <div>
+        <div class="wp-name">Lata Bhil</div>
+        <div class="wp-meta">📍 Nandurbar • 3h ago</div>
+      </div>
+    </div>
+    <div class="wp-text">Our women's self-help group started selling Khandeshi pickles online — 100 orders in 2 days! 🥒🌶️ Support local Khandesh!</div>
+    <div class="wp-img">🥒🌶️🫙</div>
+    <div class="wp-actions">
+      <button class="wp-btn" onclick="likePost(this)">❤️ 89 Likes</button>
+      <button class="wp-btn" onclick="showToast('21 comments')">💬 21</button>
+      <button class="wp-btn" onclick="showToast('Shared!')">↗️ Share</button>
+    </div>
+  </div>
+  <div class="wall-post">
+    <div class="wp-hdr">
+      <div class="wp-avatar">👨‍⚕️</div>
+      <div>
+        <div class="wp-name">Dr. Anil Wagh</div>
+        <div class="wp-meta">📍 Jalgaon • 6h ago</div>
+      </div>
+    </div>
+    <div class="wp-text">FREE Medical Camp — this Sunday at Bhalod Village, Jalgaon. Check-up, medicines, BP & sugar testing all FREE. Please share! 🏥🙏</div>
+    <div class="wp-actions">
+      <button class="wp-btn" onclick="likePost(this)">❤️ 210 Likes</button>
+      <button class="wp-btn" onclick="showToast('67 comments')">💬 67</button>
+      <button class="wp-btn" onclick="showToast('Shared!')">↗️ Share</button>
+    </div>
+  </div>
+  <div class="wall-post">
+    <div class="wp-hdr">
+      <div class="wp-avatar">🧑‍🎨</div>
+      <div>
+        <div class="wp-name">Rahul Naik</div>
+        <div class="wp-meta">📍 Shahada • 1d ago</div>
+      </div>
+    </div>
+    <div class="wp-text">Captured Girna River at sunrise. Khandeshchi mati, khandeshchi maaya 🌅🙏 #MyKhandesh</div>
+    <div class="wp-img">🌅🏞️🌊</div>
+    <div class="wp-actions">
+      <button class="wp-btn" onclick="likePost(this)">❤️ 342 Likes</button>
+      <button class="wp-btn" onclick="showToast('54 comments')">💬 54</button>
+      <button class="wp-btn" onclick="showToast('Shared!')">↗️ Share</button>
+    </div>
+  </div>
+  <div class="pb16"></div>
+  <button class="fab" onclick="showToast('Create new post ✏️')">＋</button>
+</div>
+
+<!-- ══════════════ OFFERS ══════════════ -->
+<div class="page" id="pg-offers">
+  <div class="offer-hdr">
+    <h2>Offers</h2>
+  </div>
+  <p class="offer-contact" style="padding:14px 16px 0;">You may share your offers with us at:<br><a href="#">contact@mykhandesh.in</a></p>
+  <div class="offer-empty">
+    <div class="big-search">🔍</div>
+    <p>No Offers found</p>
+  </div>
+</div>
+
+<!-- ══════════════ MESSAGES ══════════════ -->
+<div class="page" id="pg-messages">
+  <div class="msg-hdr">
+    <h2>Messages</h2>
+    <div class="managing-bar">
+      <div class="ml">
+        <div class="av">🌾</div>
+        <div class="mt">
+          <div class="mf">MANAGING FOR</div>
+          <div class="mn">My Khandesh (Self)</div>
+        </div>
+      </div>
+      <span class="chev">⌄</span>
+    </div>
+  </div>
+  <div class="msg-tabs">
+    <button class="msg-tab inactive" onclick="showToast('Matrimony / Dating')">💗 Matrimony / Dating</button>
+    <button class="msg-tab active" onclick="showToast('Professional')">💼 Professional</button>
+  </div>
+  <div class="inbox-tabs">
+    <button class="itab active">✉️ INBOX</button>
+    <button class="itab inactive" onclick="showToast('Blocked')">🚫 BLOCKED</button>
+  </div>
+  <div class="msg-search">
+    <span style="color:#999;">🔍</span>
+    <input type="text" placeholder="Search by name...">
+  </div>
+  <div class="msg-section-lbl">ACTIVE CONVERSATIONS</div>
+  <div class="msg-empty">No active conversations found</div>
+</div>
+
+<!-- ══════════════ PROFILE ══════════════ -->
+<div class="page" id="pg-profile">
+  <div class="profile-hdr">
+    <div class="profile-hdr-icons">
+      <button class="p-icon" onclick="showToast('Settings')">⚙️</button>
+      <button class="p-icon" onclick="showToast('Help')">❓</button>
+    </div>
+    <div class="p-avatar">🙋‍♂️</div>
+    <div class="p-name">Your Name</div>
+  </div>
+
+  <div class="p-info-cards">
+    <div class="pcard">
+      <span class="pci">👤</span>
+      <div class="pcb"><div class="lbl">Username</div><div class="val">Your Name</div></div>
+    </div>
+    <div class="pcard">
+      <span class="pci">✉️</span>
+      <div class="pcb"><div class="lbl">Email</div><div class="val">your@email.com</div></div>
+    </div>
+    <div class="pcard">
+      <span class="pci">📞</span>
+      <div class="pcb"><div class="lbl">Mobile Number</div><div class="val">9XXXXXXXXX</div></div>
+    </div>
+    <div class="pcard">
+      <span class="pci">🏙️</span>
+      <div class="pcb"><div class="lbl">Location</div><div class="val">Nashik Division /<br>Maharashtra / India</div></div>
+    </div>
+  </div>
+
+  <div class="profile-btns">
+    <button class="pbtn pbtn-teal" onclick="navigate('profiles')">👥 Profiles</button>
+    <button class="pbtn pbtn-orange" onclick="navigate('mylistings')">💼 My Listings</button>
+    <button class="pbtn pbtn-orange" onclick="showToast('My Referrals')">👤➕ My Referrals</button>
+    <button class="pbtn pbtn-red" onclick="showToast('Logging out...')">🚪 Logout</button>
+  </div>
+  <div class="pb16"></div>
+  <button class="fab" onclick="showToast('Add new listing ➕')">＋</button>
+</div>
+
+<!-- ══════════════ MANAGE PROFILE (sub-page) ══════════════ -->
+<div class="page" id="pg-profiles">
+  <div class="back-hdr">
+    <button class="back-btn" onclick="navigate('profile')">←</button>
+    <h2>Manage Profile</h2>
+    <div class="spacer"></div>
+  </div>
+  <div class="mp-steps">
+    <div class="step-item">
+      <div class="step-circle done">1</div>
+      <div class="step-label">Manage Profile</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+      <div class="step-circle active">2</div>
+      <div class="step-label active">Profile Verification</div>
+    </div>
+  </div>
+  <div class="approved-banner">
+    <p>Your Profile is Approved.<br>Enable editing if you want to make changes.</p>
+    <div class="toggle" onclick="this.classList.toggle('on')"></div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Full Name <span>*</span></label>
+    <input class="form-input" type="text" value="Your Full Name" disabled>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Email <span>*</span></label>
+    <input class="form-input" type="email" value="your@email.com" disabled>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Gender <span>*</span></label>
+    <input class="form-input" type="text" value="Male / Female" disabled>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Date of Birth <span>*</span></label>
+    <div style="display:flex;gap:8px;padding:0;">
+      <input class="form-input" style="flex:1;" type="text" placeholder="DD" disabled>
+      <input class="form-input" style="flex:1;" type="text" placeholder="MM" disabled>
+      <input class="form-input" style="flex:1;" type="text" placeholder="YYYY" disabled>
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Mobile <span>*</span></label>
+    <input class="form-input" type="tel" value="9XXXXXXXXX" disabled>
+  </div>
+  <div class="form-group pb16">
+    <label class="form-label">Location</label>
+    <input class="form-input" type="text" value="Nashik Division / Maharashtra" disabled>
+  </div>
+</div>
+
+<!-- ══════════════ MY LISTINGS (sub-page) ══════════════ -->
+<div class="page" id="pg-mylistings">
+  <div class="back-hdr">
+    <button class="back-btn" onclick="navigate('profile')">←</button>
+    <h2>Manage Services</h2>
+    <div class="spacer"></div>
+  </div>
+  <div style="height:10px;"></div>
+  <div class="ms-tabs">
+    <button class="ms-tab active">Services</button>
+    <button class="ms-tab" onclick="showToast('Matrimony/Dating')">Matrimony / Dating</button>
+    <button class="ms-tab" onclick="showToast('Wall posts')">Wall</button>
+    <button class="ms-tab" onclick="showToast('Reposts')">Repost</button>
+  </div>
+
+  <div class="svc-listing">
+    <div class="sl-row">
+      <div style="flex:1;">
+        <div class="sl-name-row">
+          <div class="sl-name">Gayatri Spirit...</div>
+          <div class="sl-actions">
+            <button class="sl-edit" onclick="showToast('Edit listing')">✏️</button>
+            <button class="sl-del" onclick="showToast('Delete?')">🗑️</button>
+          </div>
+        </div>
+        <div class="sl-desc">Discover Gayatri Spiritual Hub: Blessed...</div>
+        <div class="sl-by">Aarya Manish Joshi</div>
+        <div class="sl-loc">Nashik</div>
+        <div class="sl-price">Cost as per Service / Product</div>
+        <div class="sl-badges">
+          <span class="badge-paid">Paid</span>
+          <span class="badge-review">In Review</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="svc-listing">
+    <div class="sl-row">
+      <div class="sl-img">💰</div>
+      <div class="sl-body">
+        <div class="sl-name-row">
+          <div class="sl-name">Arth Financi...</div>
+          <div class="sl-actions">
+            <button class="sl-edit" onclick="showToast('Edit listing')">✏️</button>
+            <button class="sl-del" onclick="showToast('Delete?')">🗑️</button>
+          </div>
+        </div>
+        <div class="sl-desc">Two service options: Net Worth Dashboard...</div>
+        <div class="sl-by">Your Name</div>
+        <div class="sl-loc">Nashik Division</div>
+        <div class="sl-price">Cost as per Service / Product</div>
+        <div class="sl-badges">
+          <span class="badge-paid">Paid</span>
+          <span class="badge-review">In Review</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pb16"></div>
+  <button class="fab" onclick="showToast('Add new service ➕')">＋</button>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="bnav-item active" id="nb-home" onclick="navigate('home')">
+    <div class="ni">🏠</div><div class="nl">Home</div>
+  </button>
+  <button class="bnav-item" id="nb-wall" onclick="navigate('wall')">
+    <div class="ni">📋</div><div class="nl">Wall</div>
+    <div class="bnav-dot"></div>
+  </button>
+  <button class="bnav-item" id="nb-offers" onclick="navigate('offers')">
+    <div class="ni">🏷️</div><div class="nl">Offers</div>
+  </button>
+  <button class="bnav-item" id="nb-messages" onclick="navigate('messages')">
+    <div class="ni">💬</div><div class="nl">Messag...</div>
+  </button>
+  <button class="bnav-item" id="nb-profile" onclick="navigate('profile')">
+    <div class="ni">👤</div><div class="nl">Profile</div>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const pageMap = {
+  home:'pg-home', wall:'pg-wall', offers:'pg-offers',
+  messages:'pg-messages', profile:'pg-profile',
+  profiles:'pg-profiles', mylistings:'pg-mylistings'
+};
+const navMap = {
+  home:'nb-home', wall:'nb-wall', offers:'nb-offers',
+  messages:'nb-messages', profile:'nb-profile',
+  profiles:'nb-profile', mylistings:'nb-profile'
+};
+
+function navigate(p) {
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.bnav-item').forEach(x=>x.classList.remove('active'));
+  const pg = document.getElementById(pageMap[p]);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0);}
+  const nb = document.getElementById(navMap[p]);
+  if(nb) nb.classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+function likePost(btn) {
+  btn.classList.toggle('liked');
+  showToast(btn.classList.contains('liked') ? '❤️ Liked!' : 'Unliked');
+}
+</script>
+</body>
+</html>
